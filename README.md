@@ -1,44 +1,73 @@
-# Yield Curve Outlier Tool (Streamlit) on AWS EC2
+# Yield Curve Outlier Detection (AWS + Streamlit)
 
-**Description:**
+> Interactive outlier detection for newly constructed yield curves, deployed on AWS · **~2018** · first cloud build
 
-Developed a Streamlit web application to identify and visualize outliers in yield curve data. The tool utilizes whisker plots and z-score calculations to detect potential data quality issues in newly constructed yield curves. Deployed the application on an AWS EC2 instance, making it accessible to users across the organization. This project significantly improved the efficiency and accuracy of yield curve validation.
+**Role:** Data & AI Platform Architect (Data Engineer, cloud adoption)
+**Type:** Portfolio case study — architecture & approach are representative; production code is proprietary.
 
-**Key Technologies:**
+---
 
-* Python (Requests, Pandas, NumPy)
-* Streamlit
-* Matplotlib/Seaborn
-* AWS EC2
-* Web Server: **Nginx**
-* Infrastructure as Code: **Terraform (for EC2 deployment)**
-* SSH (for remote access)
-* Version Control: **Git**
+## Context
 
-**Project Overview:**
+Newly constructed yield curves occasionally contained bad points — data-quality issues that, if undetected, propagated into pricing and risk. Validation was manual and inconsistent.
 
-* **Data Retrieval:** Implemented Python scripts using the `requests` library to fetch yield curve data from an internal API.
-* **Data Processing:** Utilized `pandas` and `numpy` for data manipulation, cleaning, and calculation of z-scores.
-* **Outlier Detection:** Employed statistical methods, including z-score analysis and whisker plots, to identify potential outliers in the yield curve data.
-* **Interactive Visualization:** Developed an interactive Streamlit application to visualize yield curves and highlight detected outliers, allowing users to adjust parameters and explore the data.
-* **Deployment on AWS EC2:** Deployed the Streamlit application on an AWS EC2 instance, ensuring accessibility for all team members.
-* **Web Server Configuration:** Configured `Nginx` as a reverse proxy to handle incoming requests and route them to the Streamlit application.
-* **Infrastructure as Code:** Used Terraform to automate the provisioning and configuration of the EC2 instance, enabling consistent and repeatable deployments.
-* **Security:** Secured remote access to the EC2 instance using SSH and configured appropriate security groups.
+This project (**circa 2018**) delivered a **Streamlit** web app that flags outliers in yield-curve data using z-scores and whisker plots, and — crucially — was my **first cloud deployment**: provisioned on **AWS** with **Terraform**, fronted by **Nginx**, with **S3/Redshift** as the analytics store. It marks the **cloud-adoption** stage: the analytics matured from "a script on my machine" to "a governed service the whole desk can reach."
 
-**Key Achievements:**
+## Architecture
 
-* **Improved Data Quality:** Significantly enhanced the ability to identify and address data quality issues in yield curve data, leading to more accurate financial analysis.
-* **Enhanced Efficiency:** Streamlined the outlier detection process, reducing the time required for manual validation.
-* **Increased Accessibility:** Deployed the tool on AWS EC2, making it accessible to a wider audience within the organization.
-* **Automated Deployment:** Implemented Infrastructure as Code using Terraform, enabling rapid and consistent deployments.
-* **User-Friendly Interface:** Developed an intuitive Streamlit application that allowed users to easily visualize and analyze yield curve data.
-* **Reduced Manual Effort:** Automated the process of outlier detection, thereby reducing the manual labor associated with data validation.
+```mermaid
+flowchart LR
+  API[Internal yield-curve API] --> APP
+  subgraph AWS
+    direction LR
+    APP[Streamlit app<br/>pandas · z-score · whisker plots]
+    NGINX[Nginx reverse proxy] --> APP
+    EC2[(EC2 instance)]
+    S3[(S3<br/>artifacts / snapshots)]
+    RS[(Redshift<br/>curve history)]
+  end
+  APP --> S3
+  APP --> RS
+  USERS[Desk users] --> NGINX
+  TF[Terraform IaC] -. provisions .-> AWS
+```
 
-**Project Context:**
+## Tech stack
 
-This project addressed the need for a more efficient and reliable method of validating newly constructed yield curves. By automating the outlier detection process and providing an interactive visualization tool, this project helped to improve the accuracy and efficiency of financial analysis.
+- **Languages:** Python
+- **App / viz:** Streamlit, Matplotlib / Seaborn, pandas, NumPy
+- **Statistics:** z-score analysis, whisker/box-plot thresholds
+- **Cloud:** AWS EC2 (compute), S3 (artifacts/snapshots), Redshift (curve history)
+- **Web:** Nginx reverse proxy, SSH-secured access, security groups
+- **IaC:** Terraform
 
-**Contact:**
+## Data model & architecture
 
-* LinkedIn: [URL](https://www.linkedin.com/in/kamalakarpeta/)
+- **Curve snapshots** — each constructed curve stored as a tenor × rate series with an as-of timestamp, retained in **Redshift** for historical comparison and in **S3** for raw artifacts.
+- **Outlier scoring view** — per-tenor z-scores computed against rolling historical distributions; thresholds drive the flags the app renders.
+- **Stateless app, stateful store** — the Streamlit layer is disposable; history and artifacts live in S3/Redshift so the EC2 box can be re-provisioned at will.
+
+## Key design decisions
+
+- **Infrastructure as Code from day one** — Terraform made the EC2/Nginx deployment **repeatable and disposable**, not a hand-built pet server.
+- **Z-score + whisker, not a black box** — interpretable statistical flags analysts can reason about and tune, appropriate for a validation tool.
+- **Separate compute from state** — keeping history in Redshift/S3 meant the app server carried no precious state and could be rebuilt safely.
+- **Make it reachable** — moving from a local script to an EC2-hosted service behind Nginx is what turned a personal tool into a team capability.
+
+## Outcome & impact
+
+- **Improved data quality** by catching yield-curve outliers before they reached pricing/risk.
+- **Faster validation** — automated, interactive checks replaced manual eyeballing.
+- **Wider reach** — a single deployed URL served the whole desk instead of one analyst's laptop.
+- **Repeatable deploys** via Terraform — the first time my work was truly cloud-native and reproducible.
+
+## Where this sits in my journey
+
+Part of my **Data & AI Platform Architect** portfolio — the **~2018 AWS cloud-adoption** stage.
+
+⏮ prev: [predictive-error-rca-ml-nlp](https://github.com/kamalakarpeta/predictive-error-rca-ml-nlp) · ⏭ next: [platform-usage-analytics-azure-powerbi](https://github.com/kamalakarpeta/platform-usage-analytics-azure-powerbi)
+Full journey: https://kamalakarpeta.github.io
+
+## Contact
+
+LinkedIn: https://www.linkedin.com/in/kamalakarpeta/
