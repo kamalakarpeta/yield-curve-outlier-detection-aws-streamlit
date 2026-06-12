@@ -1,8 +1,8 @@
 # Yield Curve Outlier Detection (AWS + Streamlit)
 
-> Interactive outlier detection for newly constructed yield curves, deployed on AWS · **~2018** · first cloud build
+> Interactive outlier detection for newly constructed yield curves, deployed on AWS · **2019** · first cloud build
 
-**Role:** Data & AI Platform Architect (Data Engineer, cloud adoption)
+**Role at the time:** Senior Data Engineer · *(2019 — cloud adoption)*
 **Type:** Portfolio case study — architecture & approach are representative; production code is proprietary.
 
 ---
@@ -11,7 +11,7 @@
 
 Newly constructed yield curves occasionally contained bad points — data-quality issues that, if undetected, propagated into pricing and risk. Validation was manual and inconsistent.
 
-This project (**circa 2018**) delivered a **Streamlit** web app that flags outliers in yield-curve data using z-scores and whisker plots, and — crucially — was my **first cloud deployment**: provisioned on **AWS** with **Terraform**, fronted by **Nginx**, with **S3/Redshift** as the analytics store. It marks the **cloud-adoption** stage: the analytics matured from "a script on my machine" to "a governed service the whole desk can reach."
+This project (**circa 2019**) delivered a **Streamlit** web app that flags outliers in yield-curve data using z-scores and whisker plots, and — crucially — was my **first cloud deployment**: provisioned on **AWS** with **Terraform**, fronted by **Nginx**, with **S3/Redshift** as the analytics store. It marks the **cloud-adoption** stage: the analytics matured from "a script on my machine" to "a governed service the whole desk can reach."
 
 ## Architecture
 
@@ -63,7 +63,7 @@ flowchart LR
 
 ## Where this sits in my journey
 
-Part of my **Data & AI Platform Architect** portfolio — the **~2018 AWS cloud-adoption** stage.
+Part of my journey toward **Data & AI Platform Architect** — the **2019 AWS cloud-adoption** stage, as a **Senior Data Engineer**.
 
 ⏮ prev: [predictive-error-rca-ml-nlp](https://github.com/kamalakarpeta/predictive-error-rca-ml-nlp) · ⏭ next: [platform-usage-analytics-azure-powerbi](https://github.com/kamalakarpeta/platform-usage-analytics-azure-powerbi)
 Full journey: https://kamalakarpeta.github.io
