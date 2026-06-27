@@ -63,7 +63,7 @@ flowchart LR
 
 ## Where this sits in my journey
 
-Part of my journey toward **Data & AI Platform Architect** — the **2019 AWS cloud-adoption** stage, as a **Senior Data Engineer**.
+Part of my journey toward **Data & AI Platform Engineer** — the **2019 AWS cloud-adoption** stage, as a **Senior Data Engineer**.
 
 ⏮ prev: [predictive-error-rca-ml-nlp](https://github.com/kamalakarpeta/predictive-error-rca-ml-nlp) · ⏭ next: [platform-usage-analytics-azure-powerbi](https://github.com/kamalakarpeta/platform-usage-analytics-azure-powerbi)
 Full journey: https://kamalakarpeta.github.io
