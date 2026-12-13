@@ -2,7 +2,7 @@
 
 > Interactive outlier detection for newly constructed yield curves, deployed on AWS · **2019** · first cloud build
 
-**Role at the time:** Senior Data Engineer · *(2019 — cloud adoption)*
+**Role at the time:** Product Specialist II · FactSet · *(2019 — cloud adoption)*
 **Type:** Portfolio case study — architecture & approach are representative; production code is proprietary.
 
 ---
@@ -63,7 +63,7 @@ flowchart LR
 
 ## Where this sits in my journey
 
-Part of my journey toward **Data & AI Platform Engineer** — the **2019 AWS cloud-adoption** stage, as a **Senior Data Engineer**.
+Part of my journey toward **Staff Data Engineer**: the **2019 Cloud & IaC** stage, as a **Product Specialist II** at FactSet.
 
 ⏮ prev: [predictive-error-rca-ml-nlp](https://github.com/kamalakarpeta/predictive-error-rca-ml-nlp) · ⏭ next: [platform-usage-analytics-azure-powerbi](https://github.com/kamalakarpeta/platform-usage-analytics-azure-powerbi)
 Full journey: https://kamalakarpeta.github.io
